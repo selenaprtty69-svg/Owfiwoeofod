@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whispers of the Ancestors | Traditional Healing</title>
+    <style>
+        :root {
+            --primary-mint: #52b788;
+            --deep-forest: #0b0f12;
+            --cool-slate: #161e1b;
+            --accent-glow: #74c69d;
+            --text-light: #e0e2e1;
+            --card-bg: rgba(255, 255, 255, 0.03);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            background: linear-gradient(135deg, #0b0f12, #1b2623, #0b0f12);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        header {
+            text-align: center;
+            padding: 80px 20px;
+            background: rgba(0,0,0,0.6);
+            border-bottom: 1px solid var(--primary-mint);
+        }
+
+        header h1 { 
+            margin: 0; 
+            font-size: 2.8rem; 
+            letter-spacing: 4px; 
+            color: var(--primary-mint);
+            text-shadow: 0 0 20px rgba(82, 183, 136, 0.4);
+        }
+        
+        header p { color: #95d5b2; font-style: italic; opacity: 0.8; }
+
+        nav {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            padding: 20px;
+            background: rgba(11, 15, 18, 0.9);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        nav button {
+            background: transparent;
+            border: 1px solid var(--primary-mint);
+            padding: 10px 22px;
+            border-radius: 4px;
+            color: var(--primary-mint);
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        nav button:hover { 
+            background: var(--primary-mint); 
+            color: var(--deep-forest); 
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(82, 183, 136, 0.3);
+        }
+
+        section {
+            display: none;
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: auto;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .active { display: block; }
+
+        h2 { 
+            text-align: center; 
+            color: var(--primary-mint); 
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .search-bar {
+            width: 100%;
+            max-width: 600px;
+            display: block;
+            margin: 0 auto 40px auto;
+            padding: 15px 25px;
+            border-radius: 30px;
+            border: 1px solid var(--cool-slate);
+            background: var(--cool-slate);
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+        
+        .search-bar:focus { outline: none; border-color: var(--primary-mint); box-shadow: 0 0 10px rgba(82, 183, 136, 0.2); }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover { 
+            transform: scale(1.03) translateY(-10px); 
+            background: rgba(255,255,255,0.08); 
+            border-color: var(--primary-mint);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .info-panel { display: none; margin-top: 15px; font-size: 0.95rem; color: #95d5b2; text-align: left; animation: fadeInUp 0.4s ease; }
+
+        .timeline { border-left: 2px solid var(--primary-mint); padding-left: 30px; margin: 40px auto; max-width: 800px; }
+        .timeline-item { position: relative; margin-bottom: 50px; transition: 0.3s; }
+        .timeline-item:hover { transform: translateX(10px); }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -39px;
+            top: 5px;
+            width: 16px;
+            height: 16px;
+            background: var(--primary-mint);
+            border: 4px solid var(--deep-forest);
+            border-radius: 50%;
+        }
+
+        .final-statement {
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(0,0,0,0.2);
+            margin-top: 50px;
+        }
+        
+        .final-statement p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto;
+            font-style: italic;
+            color: var(--primary-mint);
+            opacity: 0.9;
+        }
+
+        footer { text-align: center; padding: 60px 20px; opacity: 0.5; font-size: 0.8rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>🌿 WHISPERS OF THE ANCESTORS</h1>
+    <p>Honoring the Wisdom of Traditional Healers & Earth's Medicine</p>
+</header>
+
+<nav>
+    <button onclick="showSection('herbs')">Herbal Library</button>
+    <button onclick="showSection('myths')">Myths vs Facts</button>
+    <button onclick="showSection('hut')">Healing Hut</button>
+    <button onclick="showSection('stories')">Healer Stories</button>
+    <button onclick="showSection('timeline')">History Timeline</button>
+</nav>
+
+<section id="herbs" class="active">
+    <h2>Herbal Knowledge Library</h2>
+    <input type="text" class="search-bar" id="herbSearch" placeholder="Search for a medicinal plant..." onkeyup="filterHerbs()">
+    <div class="grid" id="herbGrid"></div>
+</section>
+
+<section id="myths">
+    <h2>Ancient Myths vs Modern Facts</h2>
+    <div class="grid" id="mythGrid"></div>
+</section>
+
+<section id="hut">
+    <h2>The Virtual Healing Hut</h2>
+    <div class="grid" id="hutGrid"></div>
+</section>
+
+<section id="stories">
+    <h2>Stories of Traditional Healers</h2>
+    <div class="grid" id="storiesGrid"></div>
+</section>
+
+<section id="timeline">
+    <h2>Evolution of Healing</h2>
+    <div class="timeline" id="timelineGrid"></div>
+</section>
+
+<div class="final-statement">
+    <p>"Traditional medicine is not a relic of the past, but a living bridge to our ancestors' wisdom. By respecting the healer, protecting the plant, and preserving the story, we ensure that the healing breath of the earth continues to sustain generations to come."</p>
+</div>
+
+<footer>Promoting Cultural Respect • Preserving Indigenous Knowledge • © 2026</footer>
+
+<script>
+    const herbData = [
+        { name: "🍃 Lagundi", use: "Relief for coughs, asthma, and fever.", history: "Centuries of use in SE Asia." },
+        { name: "🥗 Malunggay", use: "Boosts immune system and nutrition.", history: "Used for 2,000+ years." },
+        { name: "🟠 Turmeric", use: "Anti-inflammatory and natural wound healer.", history: "4,000+ years of history." },
+        { name: "🫚 Ginger", use: "Digestive aid and sore throat.", history: "Documented for 2,500+ years." },
+        { name: "🍏 Guava Leaves", use: "Antiseptic and diarrhea relief.", history: "Tropical folk medicine staple." },
+        { name: "🌿 Oregano", use: "Respiratory and muscle pain.", history: "Used since Ancient Greece." },
+        { name: "🌾 Sambong", use: "Diuretic and kidney stones.", history: "Traditional pharmacopoeia staple." },
+        { name: "🍂 Akapulko", use: "Skin fungal infections.", history: "Oral tradition skin remedy." },
+        { name: "🍵 Tsaang Gubat", use: "Stomach pain and diarrhea.", history: "Rural use for 300+ years." },
+        { name: "🌱 Yerba Buena", use: "Headaches and arthritis.", history: "Global use for 500+ years." },
+        { name: "🎋 Banaba", use: "Blood sugar management.", history: "Indigenous medicine root." },
+        { name: "🍀 Gotu Kola", use: "Memory and wound healing.", history: "3,000+ years in Asia." },
+        { name: "🧄 Bawang", use: "Antibacterial and BP.", history: "5,000 years of documented use." },
+        { name: "🍋 Calamansi", use: "Vitamin C and colds.", history: "Traditional SE Asian remedy." },
+        { name: "🌵 Aloe Vera", use: "Burns and skin health.", history: "Scrolls from 6,000 years ago." },
+        { name: "🌳 Papaya Leaves", use: "Dengue/Platelets and digestion.", history: "Indigenous tropical use." },
+        { name: "🥥 Coconut Oil", use: "Antifungal and skin health.", history: "3,000+ years 'Tree of Life'." },
+        { name: "🟢 Bayabas", use: "Wound disinfection.", history: "Pre-colonial antiseptic." },
+        { name: "🥜 Tamarind", use: "Fever and laxative.", history: "Medicinal use for 2,000 years." },
+        { name: "🌼 Chamomile", use: "Anxiety and sleep.", history: "2,000+ years in Egypt/Rome." }
+    ];
+
+    const mythData = [
+        { myth: "Healers only rely on superstition", fact: "Many use herbs and passed-down knowledge." },
+        { myth: "Traditional medicine is dangerous", fact: "Most plants are scientifically recognized." },
+        { myth: "Healing practices are outdated", fact: "They complement modern medicine." },
+        { myth: "Herbs cannot treat serious illnesses", fact: "Some contain compounds in modern drugs." },
+        { myth: "Only old people use herbal medicine", fact: "All ages benefit if prepared safely." },
+        { myth: "Traditional medicine has no scientific basis", fact: "Modern research validates many remedies." },
+        { myth: "Healers charge too much", fact: "Many serve without payment." },
+        { myth: "Traditional medicine cannot treat infections", fact: "Many plants have antibacterial properties." },
+        { myth: "Healers lack education", fact: "Healers possess deep experiential knowledge." },
+        { myth: "Herbs are weak remedies", fact: "Some herbs are as effective as modern medicine for mild conditions." }
+    ];
+
+    const hutData = [
+        { item: "🧺 Herbal Basket", desc: "Collect and store herbs." },
+        { item: "🏺 Clay Jar", desc: "Store oils and powders." },
+        { item: "🕯️ Incense Bowl", desc: "Calms atmosphere for rituals." },
+        { item: "🪑 Healing Table", desc: "Mix and prepare remedies." },
+        { item: "🥣 Mortar & Pestle", desc: "Crush herbs for poultices." },
+        { item: "🗄️ Herbal Cabinet", desc: "Organized storage of herbs." },
+        { item: "💧 Water Bowl", desc: "Prepare decoctions and cleanses." },
+        { item: "🫖 Tea Set", desc: "Used for herbal drinks." },
+        { item: "🧘 Ritual Mat", desc: "Space for healing rituals." },
+        { item: "🧪 Potion Bottles", desc: "Small bottles for herbal liquids." }
+    ];
+
+    const storiesData = [
+        "Healers are first-line providers in rural areas.",
+        "Knowledge is passed from elders to the next generation.",
+        "Some healers help without payment.",
+        "Healers combine spiritual guidance and herbal remedies.",
+        "They preserve indigenous culture and identity.",
+        "Teach younger generations to respect nature and plants.",
+        "Healers use chants, prayers, and music in rituals.",
+        "Communities often seek healers for advice beyond physical health.",
+        "Healers maintain ecological knowledge of plant habitats.",
+        "They promote sustainable use of local herbs."
+    ];
+
+    const timelineData = [
+        { era: "Ancient Times", event: "Herbal medicine and spiritual practices developed." },
+        { era: "Pre-Colonial Era", event: "Healers served communities using plants and rituals." },
+        { era: "Colonial Period", event: "Healers were often misunderstood." },
+        { era: "20th Century", event: "Scientific studies documented medicinal plants." },
+        { era: "Modern Day", event: "Recognized as complementary to modern medicine." },
+        { era: "Future", event: "Preserving indigenous knowledge and supporting healers." }
+    ];
+
+    function showSection(id) {
+        document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+        const activeSection = document.getElementById(id);
+        activeSection.classList.add('active');
+        window.scrollTo(0, 0);
+    }
+
+    function toggleInfo(card) {
+        const panel = card.querySelector('.info-panel');
+        panel.style.display = panel.style.display === 'block' ? 'none' : 'block';
+    }
+
+    function renderAll() {
+        document.getElementById('herbGrid').innerHTML = herbData.map(h => `
+            <div class="card" onclick="toggleInfo(this)">
+                <h3>${h.name}</h3>
+                <div class="info-panel">
+                    <p><strong>Use:</strong> ${h.use}</p>
+                    <p><strong>History:</strong> ${h.history}</p>
+                </div>
+            </div>`).join('');
+
+        document.getElementById('mythGrid').innerHTML = mythData.map(m => `
+            <div class="card" onclick="toggleInfo(this)">
+                <h4 style="color: #ffadad;">❌ Myth</h4><p>"${m.myth}"</p>
+                <div class="info-panel"><hr><h4 style="color: var(--primary-mint);">✅ The Fact</h4>${m.fact}</div>
+            </div>`).join('');
+
+        document.getElementById('hutGrid').innerHTML = hutData.map(item => `
+            <div class="card"><h3>${item.item}</h3><p>${item.desc}</p></div>`).join('');
+
+        document.getElementById('storiesGrid').innerHTML = storiesData.map(s => `
+            <div class="card"><p>${s}</p></div>`).join('');
+
+        document.getElementById('timelineGrid').innerHTML = timelineData.map(t => `
+            <div class="timeline-item"><h4 style="color: var(--primary-mint);">${t.era}</h4><p>${t.event}</p></div>`).join('');
+    }
+
+    function filterHerbs() {
+        let input = document.getElementById('herbSearch').value.toLowerCase();
+        document.querySelectorAll('#herbGrid .card').forEach(card => {
+            card.style.display = card.querySelector('h3').innerText.toLowerCase().includes(input) ? "block" : "none";
+        });
+    }
+
+    window.onload = renderAll;
+</script>
+</body>
+</html>
